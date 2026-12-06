@@ -23,6 +23,7 @@ export const experiences = [
   },
 ];
 export interface Project {
+  id: string;
   title: string;
   category: string;
   period: string;
@@ -35,6 +36,7 @@ export interface Project {
 }
 export const projects: Project[] = [
   {
+    id: "career-path",
     title: "Career Path",
     category: "FULL STACK APPLICATION",
     period: "May 2026 — Present",
@@ -54,8 +56,10 @@ export const projects: Project[] = [
       "Clerk",
       "AWS S3",
     ],
+    image: "/career-path-applications.png",
   },
   {
+    id: "forma",
     title: "Weight Tracker – Forma",
     category: "MOBILE & AI",
     period: "Mar 2026 — Sept 2026",
@@ -71,6 +75,7 @@ export const projects: Project[] = [
     github: "https://github.com/Rose-Wei10/weight-tracker-app",
   },
   {
+    id: "anniversary-report",
     title: "Anniversary Report Tool – GeoEngineers",
     category: "GEOENGINEERS · CORPORATE ALLIANCE PROGRAM",
     period: "Sept 2023 — June 2024",
@@ -83,6 +88,7 @@ export const projects: Project[] = [
     image: "/anniversary-tool.webp",
   },
   {
+    id: "academic-world",
     title: "Academic World Dashboard",
     category: "DATA & VISUALIZATION",
     period: "June 2025 — Aug 2025",

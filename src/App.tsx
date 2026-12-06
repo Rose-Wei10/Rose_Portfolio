@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Button, ConfigProvider, Drawer } from "antd";
 import { MenuOutlined } from "@ant-design/icons";
 import Landing from "./components/Landing";
@@ -11,22 +10,16 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import "./App.css";
 const sections = [
-  { id: "about", label: "About" },
-  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
   { id: "projects", label: "Projects" },
+  { id: "education", label: "Education" },
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
 export default function App() {
-  const reducedMotion = useReducedMotion();
-  const reveal = {
-    initial: false as const,
-    whileInView: reducedMotion ? {} : { opacity: [0.65, 1], y: [16, 0] },
-    viewport: { once: true, amount: 0.1 },
-    transition: { duration: 0.5 },
-  };
   const [open, setOpen] = useState(false);
+  const menuDestination = useRef<string | null>(null);
   const [active, setActive] = useState("home");
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -49,7 +42,11 @@ export default function App() {
           key={section.id}
           href={`#${section.id}`}
           aria-current={active === section.id ? "location" : undefined}
-          onClick={() => setOpen(false)}
+          onClick={() => {
+            setActive(section.id);
+            if (open) menuDestination.current = section.id;
+            setOpen(false);
+          }}
         >
           {section.label}
         </a>
@@ -60,7 +57,7 @@ export default function App() {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#9A402B",
+          colorPrimary: "#913F2B",
           fontFamily:
             'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           borderRadius: 10,
@@ -88,34 +85,41 @@ export default function App() {
               title="Navigation"
               open={open}
               onClose={() => setOpen(false)}
+              afterOpenChange={(isOpen) => {
+                if (isOpen || !menuDestination.current) return;
+                const target = document.getElementById(menuDestination.current);
+                menuDestination.current = null;
+                // The drawer restores focus to its trigger after this callback.
+                requestAnimationFrame(() => target?.focus({ preventScroll: true }));
+              }}
               className="navigation-drawer"
             >
               {links}
             </Drawer>
           </div>
         </header>
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <section id="home">
             <Landing />
           </section>
-          <motion.section id="about" {...reveal}>
-            <AboutMe />
-          </motion.section>
-          <motion.section id="education" {...reveal}>
-            <Resume educationOnly />
-          </motion.section>
-          <motion.section id="experience" {...reveal}>
+          <section id="experience" tabIndex={-1}>
             <Experience />
-          </motion.section>
-          <motion.section id="projects" {...reveal}>
+          </section>
+          <section id="about" tabIndex={-1}>
+            <AboutMe />
+          </section>
+          <section id="projects" tabIndex={-1}>
             <Projects />
-          </motion.section>
-          <motion.section id="skills" {...reveal}>
-            <Resume skillsOnly />
-          </motion.section>
-          <motion.section id="contact" {...reveal}>
+          </section>
+          <section id="education" tabIndex={-1}>
+            <Resume educationOnly />
+          </section>
+          <section id="skills" tabIndex={-1}>
+            <Resume />
+          </section>
+          <section id="contact" tabIndex={-1}>
             <Contact />
-          </motion.section>
+          </section>
         </main>
         <Footer />
       </div>

@@ -1,8 +1,8 @@
 import { projects, Project } from "../data";
 import SectionHeading from "./SectionHeading";
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card">
+    <article className="project-card" id={project.id} tabIndex={-1}>
       <div className="project-visual">
         {project.image ? (
           <img
@@ -15,16 +15,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           />
         ) : (
           <div className="project-placeholder" aria-hidden="true">
-            <span>APPLICATION / 0{index + 1}</span>
-            <strong>
-              Career
-              <br />
-              Path<span className="cursor">_</span>
-            </strong>
-            <div className="mini-tags">
-              <span>Applications</span>
-              <span>Résumés</span>
-            </div>
+            <strong>{project.title}</strong>
+            <span>{project.tech.slice(0, 4).join(" · ")}</span>
           </div>
         )}
       </div>
@@ -76,13 +68,13 @@ export default function Projects() {
   return (
     <div className="shell section-pad">
       <SectionHeading
-        label="04 / SELECTED WORK"
+        label="SELECTED WORK"
         title="Ideas turned into applications."
         description="Full-stack workflows, mobile experiences, and data-rich interfaces."
       />
       <div className="projects-grid">
-        {projects.map((project, index) => (
-          <ProjectCard project={project} index={index} key={project.title} />
+        {projects.map((project) => (
+          <ProjectCard project={project} key={project.id} />
         ))}
       </div>
       <details className="more-work">

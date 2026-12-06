@@ -2,7 +2,7 @@ import SectionHeading from "./SectionHeading";
 export default function AboutMe() {
   return (
     <div className="shell section-pad">
-      <SectionHeading label="01 / ABOUT" title="Building across the stack." />
+      <SectionHeading label="ABOUT" title="Building across the stack." />
       <div className="about-grid">
         <img
           src="/rose-portrait.webp"

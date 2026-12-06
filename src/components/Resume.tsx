@@ -44,7 +44,7 @@ export default function Resume({
   if (educationOnly) {
     return (
       <div className="shell section-pad education-panel">
-        <SectionHeading label="02 / EDUCATION" title="Education" />
+        <SectionHeading label="EDUCATION" title="Education" />
         <div className="education-grid">
           <article>
             <p className="eyebrow">JUNE 2025 — PRESENT</p>
@@ -64,7 +64,7 @@ export default function Resume({
   return (
     <div className="shell section-pad">
       <SectionHeading
-        label="05 / TOOLKIT & EDUCATION"
+        label="SKILLS"
         title="The tools. The foundations."
       />
       <div className="skills-grid">
