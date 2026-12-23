@@ -1,10 +1,11 @@
+import { motion } from "framer-motion";
 import { projects, Project } from "../data";
 import SectionHeading from "./SectionHeading";
 function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="project-card" id={project.id} tabIndex={-1}>
       <div className="project-visual">
-        {project.image ? (
+        {project.id !== "yourgrocer" ? (
           <img
             src={project.image}
             alt={`${project.title} application screenshot`}
@@ -14,10 +15,11 @@ function ProjectCard({ project }: { project: Project }) {
             decoding="async"
           />
         ) : (
-          <div className="project-placeholder" aria-hidden="true">
-            <strong>{project.title}</strong>
-            <span>{project.tech.slice(0, 4).join(" · ")}</span>
-          </div>
+          <ol className="pipeline" aria-label="YourGrocer data flow">
+            {["Grocery transactions", "Household attributes", "Customer profiles", "Consent-filtered partner exports"].map((step, i) => (
+              <motion.li key={step} initial={false} whileInView={{ y: [8, 0], opacity: [0.5, 1] }} transition={{ delay: i * 0.09 }} viewport={{ once: true }}>{step}</motion.li>
+            ))}
+          </ol>
         )}
       </div>
       <div className="project-body">
@@ -68,8 +70,8 @@ export default function Projects() {
   return (
     <div className="shell section-pad">
       <SectionHeading
-        label="SELECTED WORK"
-        title="Ideas turned into applications."
+        label="PROJECTS"
+        title="Selected work"
         description="Full-stack workflows, mobile experiences, and data-rich interfaces."
       />
       <div className="projects-grid">

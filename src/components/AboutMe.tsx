@@ -21,10 +21,10 @@ export default function AboutMe() {
             At TradingFlow, I worked on an options data platform with Next.js,
             React, TypeScript, and ClickHouse, including subscriptions and
             authentication. Today, I’m building full-stack projects while
-            pursuing my master’s degree and mentoring students at MehtA+.
+            pursuing my Master of Computer Science at UIUC and mentoring students at MehtA+.
           </p>
           <p>
-            I’m interested in Full Stack Developer and Software Engineer
+            I’m interested in full-stack software engineering
             opportunities where I can contribute across interfaces, APIs, and
             databases.
           </p>

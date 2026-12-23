@@ -30,7 +30,7 @@ test("renders résumé-backed experience, projects, and accessible navigation", 
   );
   expect(screen.getByRole("heading", { name: "MehtA+" })).toBeInTheDocument();
   expect(
-    screen.getByRole("heading", { name: "Career Path" }),
+    screen.getByRole("heading", { name: "Careerpath" }),
   ).toBeInTheDocument();
   const navigation = screen.getByRole("navigation", {
     name: "Main navigation",
@@ -50,9 +50,13 @@ test("renders résumé-backed experience, projects, and accessible navigation", 
   });
   expect(screen.getByRole("link", { name: /weir0210@gmail.com/ })).toHaveAttribute("href", "mailto:weir0210@gmail.com");
   expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  expect(screen.getByText("Data Tools")).toBeInTheDocument();
+  expect(screen.getByText(/Foundations of Data Curation/)).toBeInTheDocument();
+  expect(screen.getByRole("link", {name: /Explore Careerpath/})).toHaveAttribute("href", "#career-path");
+  expect(document.querySelectorAll("#yourgrocer .pipeline li")).toHaveLength(4);
   const cards = document.querySelectorAll(".project-card");
   expect(Array.from(cards, (card) => card.querySelector("h3")?.textContent)).toEqual([
-    "Career Path", "Weight Tracker – Forma", "Anniversary Report Tool – GeoEngineers", "Academic World Dashboard",
+    "Careerpath", "YourGrocer Data Pipeline", "Forma", "Academic World Dashboard", "GeoEngineers Anniversary Report Tool",
   ]);
   cards.forEach((card) => {
     const details = card.querySelector("details")!;

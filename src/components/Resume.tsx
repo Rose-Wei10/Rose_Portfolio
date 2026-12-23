@@ -1,40 +1,10 @@
 import SectionHeading from "./SectionHeading";
 const skills: Record<string, string[]> = {
-  Languages: [
-    "TypeScript",
-    "JavaScript",
-    "SQL",
-    "Python",
-    "Java",
-    "C++",
-    "HTML",
-    "CSS",
-  ],
-  Frontend: ["React", "Next.js", "React Native", "Expo", "Vite", "Dash", "Plotly"],
-  "Backend & data": [
-    "Node.js",
-    "Express",
-    "REST APIs",
-    "Prisma",
-    "PostgreSQL",
-    "MySQL",
-    "ClickHouse",
-    "MongoDB",
-    "Neo4j",
-  ],
-  "Cloud & tools": [
-    "AWS S3",
-    "AWS IAM",
-    "Firebase",
-    "Git",
-    "Docker",
-    "Linux",
-    "Clerk",
-    "Stripe",
-    "Jest",
-    "Playwright",
-    "GitHub Actions",
-  ],
+  Languages: ["TypeScript", "JavaScript", "Python", "SQL", "Java", "C++", "HTML", "CSS"],
+  "Web & Mobile": ["React", "Next.js", "React Native", "Expo", "Vite", "Node.js", "Express", "REST APIs"],
+  Databases: ["PostgreSQL", "Prisma", "ClickHouse", "MySQL", "MongoDB", "Neo4j", "Firestore"],
+  "Data Tools": ["Databricks", "PySpark", "Spark SQL", "Delta Lake", "Unity Catalog", "pandas", "NumPy"],
+  "Cloud & Testing": ["AWS (S3, IAM)", "Firebase", "Docker", "Linux", "Git", "GitHub Actions", "Jest", "Playwright"],
 };
 export default function Resume({
   educationOnly = false,
@@ -44,12 +14,13 @@ export default function Resume({
   if (educationOnly) {
     return (
       <div className="shell section-pad education-panel">
-        <SectionHeading label="EDUCATION" title="Education" />
+        <SectionHeading label="ACADEMIC BACKGROUND" title="Education" />
         <div className="education-grid">
           <article>
             <p className="eyebrow">JUNE 2025 — PRESENT</p>
             <h3>University of Illinois Urbana-Champaign</h3>
             <p>Master of Computer Science</p>
+            <p>Coursework: Database Systems, Applied Machine Learning, Deep Learning for Healthcare, Foundations of Data Curation.</p>
           </article>
           <article>
             <p className="eyebrow">SEPT 2020 — JUNE 2024</p>
@@ -64,8 +35,8 @@ export default function Resume({
   return (
     <div className="shell section-pad">
       <SectionHeading
-        label="SKILLS"
-        title="The tools. The foundations."
+        label="TOOLKIT"
+        title="Technical skills"
       />
       <div className="skills-grid">
         {Object.entries(skills).map(([name, items]) => (

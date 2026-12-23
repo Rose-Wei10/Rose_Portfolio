@@ -57,7 +57,7 @@ export default function App() {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: "#913F2B",
+          colorPrimary: "#205b4c",
           fontFamily:
             'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           borderRadius: 10,
@@ -74,6 +74,7 @@ export default function App() {
               rw<span>.</span>
             </a>
             <div className="desktop-nav">{links}</div>
+            <a className="button header-resume" href="/Rong_Resume.pdf" download>Résumé ↓</a>
             <Button
               className="menu-toggle"
               icon={<MenuOutlined />}

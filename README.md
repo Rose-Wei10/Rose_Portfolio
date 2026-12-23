@@ -1,171 +1,46 @@
-# Rose Portfolio
+# Rong (Rose) Wei · Full-Stack Software Engineer
 
-A modern and responsive personal portfolio website built with Next.js, React, TypeScript, and Ant Design.  
-Designed to showcase my background, technical skills, projects, and experience through a clean user interface, smooth animations, and responsive layouts.
+[Portfolio](https://rosewei.xyz/) · [Vercel production site](https://rose-portfolio-roses-projects-d4f37c87.vercel.app/) · [Download résumé](public/Rong_Resume.pdf)
 
----
+My portfolio covers my work at MehtA+ and TradingFlow, computer science studies, and projects in web, mobile, and data engineering.
 
-# Live Demo
+## Selected work
 
-Coming Soon
+| Project | What it does |
+| --- | --- |
+| [Careerpath](https://rosewei.xyz/#career-path) | Matches Gmail messages to job applications and tracks interviews and follow-ups. |
+| [YourGrocer Data Pipeline](https://rosewei.xyz/#yourgrocer) | Builds household profiles and consent-filtered partner exports in Databricks. |
+| [Forma](https://rosewei.xyz/#forma) | Tracks weight and lets users review meal estimates from photos or descriptions. |
+| [Academic World Dashboard](https://rosewei.xyz/#academic-world) | Combines relational, document, and graph queries to compare research activity. |
+| [GeoEngineers Anniversary Report Tool](https://rosewei.xyz/#anniversary-report) | Imports employee records and sends anniversary reminders. |
 
----
+The projects section also includes The Wizard’s Apprentice, a Unity platformer.
 
-# Features
+## Run locally
 
-- Responsive modern UI
-- Animated landing page
-- Smooth scrolling navigation
-- Interactive project showcase
-- Professional experience timeline
-- Resume download functionality
-- Direct email contact
-- Mobile-friendly design
-- Glassmorphism-inspired styling
-- Section-based animations
+With Node.js and npm installed, run these commands from the repository root.
 
----
-
-# Sections
-
-## Hero Section
-- Animated introduction
-- Responsive navigation bar
-- Modern gradient background
-
-## About Me
-- Professional introduction
-- Animated profile image
-- Resume download button
-
-## Education & Skills
-- Technical skills showcase
-- Education timeline
-- Responsive card layout
-
-## Experience
-- Professional experience timeline
-- Interactive hover effects
-- Clean responsive design
-
-## Projects
-- Featured project cards
-- GitHub and live demo links
-- Modern project layout
-
-## Contact
-- Direct email contact
-- Email, GitHub, and LinkedIn links
-- Social media links
-
----
-
-# Tech Stack
-
-## Frontend
-- React
-- Next.js
-- TypeScript
-- Ant Design
-- CSS3
-
-## Services
-- FormSubmit
-
-## Deployment & Tools
-- GitHub
-- Vercel
-
----
-
-# Project Structure
-
-```bash
-src/
-├── components/
-│   ├── AboutMe.tsx
-│   ├── Contact.tsx
-│   ├── Experience.tsx
-│   ├── Landing.tsx
-│   ├── Projects.tsx
-│   └── Resume.tsx
-│
-├── styles/
-│   ├── AboutMe.css
-│   ├── App.css
-│   ├── contactS.css
-│   └── ...
-│
-├── public/
-│   └── images/
-│
-└── App.tsx
+```sh
+npm ci
+npm start
 ```
 
----
+Open [localhost:3000](http://localhost:3000). The portfolio runs as a static React 19 and TypeScript app using Create React App, Ant Design, and Framer Motion. No backend or API keys are required.
 
-# Installation
+## Test and build
 
-Clone the repository:
-
-```bash
-git clone https://github.com/yourusername/rose-portfolio.git
+```sh
+CI=true npm test -- --watchAll=false --runInBand
+npm run build
 ```
 
-Navigate into the project directory:
+The production output is in `build/`. Before publishing, check the mobile menu, keyboard navigation, reduced motion, project disclosures, and résumé download.
 
-```bash
-cd rose-portfolio
-```
+## Update the portfolio
 
-Install dependencies:
+- Edit experience and projects in [src/data.ts](src/data.ts). Keep project IDs stable so shared links continue working.
+- Edit education and skills in [Resume.tsx](src/components/Resume.tsx).
+- Replace [public/Rong_Resume.pdf](public/Rong_Resume.pdf) in place to preserve the download URL.
+- Adjust colors, spacing, and typography in [src/App.css](src/App.css). Fraunces and Inter are served locally under their [Fraunces](public/fraunces-LICENSE.txt) and [Inter](public/inter-LICENSE.txt) licenses.
 
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
----
-
-# Contact
-
-Contact opens an email draft to weir0210@gmail.com in the visitor’s email app. No form submission service is used.
-
----
-
-# Future Improvements
-
-- Dark/light theme toggle
-- More advanced animations
-- Project filtering system
-- Blog section
-- AWS deployment integration
-- Additional accessibility improvements
-
----
-
-# About Me
-
-I recently completed my Master’s degree in Computer Science at the University of Illinois Urbana-Champaign.  
-I enjoy building scalable full-stack applications, backend systems, and interactive user experiences while continuously improving my technical skills.
-
----
-
-# Author
-
-## Rose Wei
-
-- GitHub: https://github.com/Rose-Wei10
-- LinkedIn: https://www.linkedin.com/in/rong-wei10/
-- Email: weir0210@gmail.com
-
----
-
-# License
-
-This project is open source and available under the MIT License.
+Vercel builds production from `main`. Verify both the Vercel URL and the custom domain after each release.
